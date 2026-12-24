@@ -16,7 +16,7 @@ class FlaskrTestCase(unittest.TestCase):
     def test_msg_with_output(self):
         rv = self.app.get('/?output=json')
         self.assertEqual(
-            b'{ "imie":"Tymoteusz", "msg":"Hello World!"}',
+            b'{"imie": "Tymoteusz", "msg": "Hello World!"}',
             rv.data
         )
 
@@ -31,6 +31,6 @@ class FlaskrTestCase(unittest.TestCase):
     def test_msg_with_name_arg(self):
         rv = self.app.get('/?name=apolonia&output=json')
         self.assertEqual(
-            b'{ "imie":"apolonia", "msg":"Hello World!"}',
+            b'{"imie": "apolonia", "msg": "Hello World!"}',
             rv.data
         )
