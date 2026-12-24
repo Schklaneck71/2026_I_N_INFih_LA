@@ -11,10 +11,19 @@ class FlaskrTestCase(unittest.TestCase):
     def test_outputs(self):
         rv = self.app.get('/outputs')
         s = str(rv.data)
-        ','.join(SUPPORTED) in s
+        self.assertIn(', '.join(SUPPORTED), s)
 
     def test_msg_with_output(self):
         rv = self.app.get('/?output=json')
         self.assertEqual(
-            b'{ "imie":"Tymoteusz", "msg":"Hello World!"}', rv.data
+            b'{ "imie":"Tymoteusz", "msg":"Hello World!"}',
+            rv.data
+        )
+
+    def test_msg_with_xml_output(self):
+        rv = self.app.get('/?output=xml')
+        self.assertEqual(
+            b'<greetings><name>Tymoteusz</name>'
+            b'<msg>Hello World!</msg></greetings>',
+            rv.data
         )
